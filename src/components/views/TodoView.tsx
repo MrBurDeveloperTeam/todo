@@ -59,7 +59,7 @@ export function TodoView({
   userLists,
   defaultListId
 }: TodoViewProps) {
-  const [isCompletedCollapsed, setIsCompletedCollapsed] = useState(true);
+  const [isCompletedCollapsed, setIsCompletedCollapsed] = useState(false);
   const [isOverdueCollapsed, setIsOverdueCollapsed] = useState(true);
   const [quickTaskValue, setQuickTaskValue] = useState('');
   const [quickTaskError, setQuickTaskError] = useState('');
@@ -488,18 +488,25 @@ export function TodoView({
                   {(currentFilter === 'overdue' ? filteredTasks.filter((t) => !t.done) : active).map((t) => taskItemHTML(t))}
                 </div>
 
-                {showCompleted && completed.length > 0 && (
+                {showCompleted && completed.length > 0 ? (
                   <div className="mt-6 pt-4 border-t border-[var(--border)] border-dashed">
-                    <div
-                      className="text-[11px] font-bold text-[var(--text4)] uppercase tracking-widest mb-3 flex items-center gap-2 cursor-pointer hover:opacity-70 transition-all select-none"
-                      onClick={() => setIsCompletedCollapsed(!isCompletedCollapsed)}
+                    <button
+                      type="button"
+                      className="w-full text-[11px] font-bold text-[var(--text4)] uppercase tracking-widest mb-3 flex items-center gap-2 cursor-pointer hover:opacity-70 transition-all select-none"
+                      onClick={() => setIsCompletedCollapsed((collapsed) => !collapsed)}
+                      aria-expanded={!isCompletedCollapsed}
+                      aria-controls="completed-task-list"
                     >
                       <ChevronRight size={12} strokeWidth={3} className={`transition-transform duration-200 ${isCompletedCollapsed ? '' : 'rotate-90'}`} />
-                      Completed tasks ({completed.length})
-                    </div>
-                    {!isCompletedCollapsed && completed.map((t) => taskItemHTML(t))}
+                      Completed {completed.length}
+                    </button>
+                    {!isCompletedCollapsed && (
+                      <div id="completed-task-list" className="space-y-1">
+                        {completed.map((t) => taskItemHTML(t))}
+                      </div>
+                    )}
                   </div>
-                )}
+                ) : null}
               </>
             );
           })()}

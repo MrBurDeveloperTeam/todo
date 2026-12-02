@@ -43,7 +43,8 @@ const DEFAULT_USER: AppUser = {
   avatar_url: null,
   background_url: null,
   status: 'active',
-  plan: 'pro'
+  plan: 'pro',
+  show_completed: true,
 };
 
 export default function App() {
@@ -235,7 +236,7 @@ export default function App() {
 
         const { data: profile } = await client
           .from('profiles')
-          .select('name,email,phone,position,company_name,account_type,avatar_url,background_url,status,plan,default_list_id,task_theme,accent')
+          .select('name,email,phone,position,company_name,account_type,avatar_url,background_url,status,plan,default_list_id,task_theme,accent,show_completed')
           .eq('user_id', authUser.id)
           .maybeSingle();
 
@@ -255,6 +256,7 @@ export default function App() {
             default_list_id: profile.default_list_id || nextUser.default_list_id,
             task_theme: profile.task_theme || nextUser.task_theme,
             accent: profile.accent || nextUser.accent,
+            show_completed: profile.show_completed ?? nextUser.show_completed,
           };
         }
 

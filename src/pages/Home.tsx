@@ -123,7 +123,7 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
   });
   // Theme is inherited from Snabbb and controlled by the app-level theme sync.
   const [accent, setAccent] = useState(user.accent || 'tiffany');
-  const [showCompleted, setShowCompleted] = useState(false);
+  const [showCompleted, setShowCompleted] = useState(user.show_completed ?? true);
   const [defaultListId, setDefaultListId] = useState(() => company ? 'work' : user.default_list_id || 'personal');
   const [completionToast, setCompletionToast] = useState<CompletionToastState | null>(null);
   const completionToastTimeoutRef = useRef<number | null>(null);
