@@ -469,22 +469,29 @@ export function TodoView({
 
             return (
               <>
-                {currentFilter !== 'overdue' && overdue.length > 0 && (
-                  <div className="mb-6">
-                    <div
-                      className="text-[11px] font-bold text-red-500 uppercase tracking-widest mb-3 flex items-center gap-2 cursor-pointer hover:opacity-70 transition-all select-none bg-red-500/5 py-1.5 px-2 rounded-md border border-red-500/10"
-                      onClick={() => setIsOverdueCollapsed(!isOverdueCollapsed)}
-                    >
-                      <ChevronRight size={12} strokeWidth={3} className={`transition-transform duration-200 ${isOverdueCollapsed ? '' : 'rotate-90'}`} />
-                      Overdue List ({overdue.length})
-                    </div>
-                    {!isOverdueCollapsed && overdue.map((t) => taskItemHTML(t))}
-                  </div>
-                )}
-
                 <div className="space-y-1">
                   {(currentFilter === 'overdue' ? filteredTasks.filter((t) => !t.done) : active).map((t) => taskItemHTML(t))}
                 </div>
+
+                {currentFilter !== 'overdue' && overdue.length > 0 ? (
+                  <div className={active.length > 0 ? 'mt-6 pt-4 border-t border-[var(--border)] border-dashed' : ''}>
+                    <button
+                      type="button"
+                      className="w-full text-[11px] font-bold text-red-500 uppercase tracking-widest mb-3 flex items-center gap-2 cursor-pointer hover:opacity-70 transition-all select-none bg-red-500/5 py-1.5 px-2 rounded-md border border-red-500/10"
+                      onClick={() => setIsOverdueCollapsed((collapsed) => !collapsed)}
+                      aria-expanded={!isOverdueCollapsed}
+                      aria-controls="overdue-task-list"
+                    >
+                      <ChevronRight size={12} strokeWidth={3} className={`transition-transform duration-200 ${isOverdueCollapsed ? '' : 'rotate-90'}`} />
+                      Overdue List ({overdue.length})
+                    </button>
+                    {!isOverdueCollapsed ? (
+                      <div id="overdue-task-list" className="space-y-1">
+                        {overdue.map((t) => taskItemHTML(t))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
 
                 {completed.length > 0 ? (
                   <div className="mt-6 pt-4 border-t border-[var(--border)] border-dashed">
