@@ -17,8 +17,6 @@ interface SettingsViewProps {
   setTheme: (theme: ThemePreference) => void;
   accent: string;
   setAccent: (accent: string) => void;
-  showCompleted: boolean;
-  setShowCompleted: (show: boolean) => void;
   handleLogout: () => void;
   setTasks: (tasks: any[]) => void;
   setUserLists: React.Dispatch<React.SetStateAction<any[]>>;
@@ -35,8 +33,6 @@ export function SettingsView({
   setTheme,
   accent,
   setAccent,
-  showCompleted,
-  setShowCompleted,
   handleLogout,
   setTasks,
   setUserLists,
@@ -71,7 +67,6 @@ export function SettingsView({
           default_list_id: defaultListId,
           task_theme: theme,
           accent,
-          show_completed: showCompleted,
           updated_at: new Date().toISOString()
         });
 
@@ -257,20 +252,7 @@ export function SettingsView({
         <div className="bg-[var(--surface)] p-6 rounded-xl border border-[var(--border)]">
           <h3 className="text-sm font-bold mb-4 flex items-center gap-2">📋 Display & Security</h3>
           <div className="space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="text-xs font-bold text-[var(--text2)]">Show Completed</div>
-                <div className="text-[11px] text-[var(--text3)]">Display finished tasks in list</div>
-              </div>
-              <div
-                className={`w-10 h-5 rounded-full relative cursor-pointer transition-colors ${showCompleted ? 'bg-accent' : 'bg-gray-300'}`}
-                onClick={() => setShowCompleted(!showCompleted)}
-              >
-                <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full transition-transform ${showCompleted ? 'translate-x-5' : ''}`}></div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-4 border-t border-[var(--border)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="text-xs font-bold text-[var(--text2)]">Default Save Location</div>
                 <div className="text-[11px] text-[var(--text3)]">Where new tasks go by default</div>

@@ -32,7 +32,6 @@ interface TodoViewProps {
   openEditModal: (task: TaskItem) => void;
   currentView: string;
   setCurrentView: (view: any) => void;
-  showCompleted: boolean;
   handleQuickAddTask: (title: string, list: string, type?: ItemType) => Promise<boolean>;
   handleSaveTaskDescription: (id: string, desc: string) => Promise<void>;
   userLists: { id: string; name: string; color: string }[];
@@ -53,7 +52,6 @@ export function TodoView({
   openEditModal,
   currentView,
   setCurrentView,
-  showCompleted,
   handleQuickAddTask,
   handleSaveTaskDescription,
   userLists,
@@ -488,7 +486,7 @@ export function TodoView({
                   {(currentFilter === 'overdue' ? filteredTasks.filter((t) => !t.done) : active).map((t) => taskItemHTML(t))}
                 </div>
 
-                {showCompleted && completed.length > 0 ? (
+                {completed.length > 0 ? (
                   <div className="mt-6 pt-4 border-t border-[var(--border)] border-dashed">
                     <button
                       type="button"

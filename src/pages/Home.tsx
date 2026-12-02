@@ -123,7 +123,6 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
   });
   // Theme is inherited from Snabbb and controlled by the app-level theme sync.
   const [accent, setAccent] = useState(user.accent || 'tiffany');
-  const [showCompleted, setShowCompleted] = useState(user.show_completed ?? true);
   const [defaultListId, setDefaultListId] = useState(() => company ? 'work' : user.default_list_id || 'personal');
   const [completionToast, setCompletionToast] = useState<CompletionToastState | null>(null);
   const completionToastTimeoutRef = useRef<number | null>(null);
@@ -286,8 +285,7 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
 
   useEffect(() => {
     if (user.accent) setAccent(user.accent);
-    if (typeof user.show_completed === 'boolean') setShowCompleted(user.show_completed);
-  }, [user.accent, user.show_completed]);
+  }, [user.accent]);
 
 
   const saveCategory = async (cat: UserList) => {
@@ -345,16 +343,6 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
       setDefaultListId(listId);
       if (!company) updateDefaultListDB(listId);
     };
-
-  const handleSetShowCompleted = async (show: boolean) => {
-    setShowCompleted(show);
-    setUser(prev => ({ ...prev, show_completed: show }));
-    if (!supabase) return;
-    await supabase
-      .from('profiles')
-      .update({ show_completed: show, updated_at: new Date().toISOString() })
-      .eq('user_id', user.user_id);
-  };
 
   useEffect(() => {
     const resolved = resolveTheme(theme);
@@ -559,7 +547,6 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
             openEditModal={openEditModal}
             currentView={currentView}
             setCurrentView={setCurrentView}
-            showCompleted={showCompleted}
             handleQuickAddTask={handleQuickAddTask}
             handleSaveTaskDescription={handleSaveTaskDescription}
             userLists={userLists}
@@ -593,8 +580,6 @@ export function Home({ workspace, workspaceError, tasks, setTasks, user, setUser
             setTheme={updateThemeDB}
             accent={accent}
             setAccent={updateAccentDB}
-            showCompleted={showCompleted}
-            setShowCompleted={handleSetShowCompleted}
             handleLogout={handleLogoutWithSessionEnd}
             setTasks={setTasks}
             defaultListId={defaultListId}
